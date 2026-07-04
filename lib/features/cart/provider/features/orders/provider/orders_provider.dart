@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
-import '../../../data/models/cart_item_model.dart';
-import '../../../data/models/order_model.dart';
+import '../../../../../../data/models/cart_item_model.dart';
+import '../../../../../../data/models/order_model.dart';
 
 class OrdersProvider extends ChangeNotifier {
   final List<OrderModel> _orders = [];

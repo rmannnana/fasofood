@@ -1,51 +1,55 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'core/theme/app_theme.dart';
-import 'core/router/app_router.dart';
-import 'features/auth/provider/auth_provider.dart';
-import 'features/meals/provider/meals_provider.dart';
-import 'features/cart/provider/cart_provider.dart';
-import 'features/orders/provider/orders_provider.dart';
-import 'features/reviews/provider/reviews_provider.dart';
-import 'features/cooks/provider/cooks_provider.dart';
+import '../core/theme/app_colors.dart';
 
-void main() {
-  runApp(const FasoFoodApp());
-}
+class AssetPlaceholder extends StatelessWidget {
+  final String assetPath;
+  final double? width;
+  final double? height;
+  final BoxFit fit;
+  final BorderRadius? borderRadius;
 
-class FasoFoodApp extends StatefulWidget {
-  const FasoFoodApp({super.key});
-
-  @override
-  State<FasoFoodApp> createState() => _FasoFoodAppState();
-}
-
-class _FasoFoodAppState extends State<FasoFoodApp> {
-  late final AppRouter _appRouter;
-
-  @override
-  void initState() {
-    super.initState();
-    _appRouter = AppRouter();
-  }
+  const AssetPlaceholder({
+    super.key,
+    required this.assetPath,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+    this.borderRadius,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => MealsProvider()),
-        ChangeNotifierProvider(create: (_) => CartProvider()),
-        ChangeNotifierProvider(create: (_) => OrdersProvider()),
-        ChangeNotifierProvider(create: (_) => ReviewsProvider()),
-        ChangeNotifierProvider(create: (_) => CooksProvider()),
-      ],
-      child: MaterialApp.router(
-        title: 'Faso Food',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        routerConfig: _appRouter.router,
-      ),
+    final image = Image.asset(
+      assetPath,
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                AppColors.primaryOrange.withValues(alpha: 0.25),
+                AppColors.secondaryRed.withValues(alpha: 0.25),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: const Icon(
+            Icons.restaurant_rounded,
+            color: AppColors.primaryOrange,
+            size: 36,
+          ),
+        );
+      },
     );
+
+    if (borderRadius != null) {
+      return ClipRRect(borderRadius: borderRadius!, child: image);
+    }
+    return image;
   }
 }

@@ -17,8 +17,7 @@ import '../../features/orders/screens/order_tracking_screen.dart';
 import '../../features/reviews/screens/add_review_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
-
-import '../../features/cooks/screens/create_cook_profile_screen.dart';
+import '../../features/profile/screens/features/cooks/screens/create_cook_profile_screen.dart';
 import '../../features/meals/screens/my_meals_screen.dart';
 import '../../features/meals/screens/create_edit_meal_screen.dart';
 
